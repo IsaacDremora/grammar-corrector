@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    
+    body {
+      width: 480px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: linear-gradient(135deg, #f5f7fa 0%, #ffffff 100%);
+      margin: 0;
+    }
+    
+    .container {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    
+    h3 {
+      margin: 0;
+      color: #1a1a2e;
+      font-size: 16px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .badge {
+      background: #4CAF50;
+      color: white;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: normal;
+    }
+    
+    .model-badge {
+      background: #2196F3;
+      color: white;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      font-weight: normal;
+    }
+    
+    .info-bar {
+      background: #e3f2fd;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 11px;
+      color: #1565c0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    
+    .original-section {
+      background: #f5f5f5;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    
+    .section-title {
+      font-size: 11px;
+      font-weight: 600;
+      color: #666;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .original-text {
+      font-size: 13px;
+      color: #333;
+      background: white;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      max-height: 100px;
+      overflow-y: auto;
+      font-family: inherit;
+    }
+    
+    .corrected-section {
+      background: #e8f5e9;
+      border-radius: 12px;
+      padding: 12px;
+    }
+    
+    .corrected-text {
+      font-size: 13px;
+      background: white;
+      padding: 12px;
+      border-radius: 8px;
+      border: 2px solid #4CAF50;
+      word-wrap: break-word;
+      white-space: pre-wrap;
+      min-height: 100px;
+      max-height: 200px;
+      overflow-y: auto;
+      cursor: text;
+      font-family: inherit;
+    }
+    
+    .corrected-text[contenteditable="true"] {
+      border-color: #FF9800;
+      background: #fff8e1;
+      outline: none;
+    }
+    
+    .edit-controls {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    
+    .edit-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 11px;
+      padding: 4px 8px;
+      border-radius: 6px;
+      color: #666;
+    }
+    
+    .edit-btn:hover {
+      background: rgba(0,0,0,0.05);
+    }
+    
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    
+    button {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s;
+    }
+    
+    .primary-btn {
+      background: linear-gradient(135deg, #4CAF50, #45a049);
+      color: white;
+    }
+    
+    .primary-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+    }
+    
+    .secondary-btn {
+      background: linear-gradient(135deg, #2196F3, #1976D2);
+      color: white;
+    }
+    
+    .secondary-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+    }
+    
+    .fast-replace-btn {
+      background: linear-gradient(135deg, #FF9800, #F57C00);
+      color: white;
+    }
+    
+    .fast-replace-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
+    }
+    
+    button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+      transform: none;
+    }
+    
+    .error {
+      color: #d32f2f;
+      font-size: 12px;
+      padding: 10px;
+      background-color: #ffebee;
+      border-radius: 10px;
+      display: none;
+    }
+    
+    .loading {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 30px;
+      color: #666;
+    }
+    
+    .loading::before {
+      content: "";
+      width: 20px;
+      height: 20px;
+      border: 2px solid #e0e0e0;
+      border-top-color: #4CAF50;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .settings-link {
+      text-align: center;
+      margin-top: 8px;
+      font-size: 11px;
+    }
+    
+    .settings-link a {
+      color: #4CAF50;
+      text-decoration: none;
+    }
+    
+    hr {
+      margin: 8px 0;
+      border: none;
+      border-top: 1px solid #e0e0e0;
+    }
+    
+    .quick-tip {
+      background: #FFF3E0;
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11px;
+      color: #E65100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h3>
+      ✍️ Исправление грамматики
+      <span class="badge">БЕСПЛАТНО</span>
+      <span class="model-badge">GPT-3.5 Turbo</span>
+    </h3>
+    
+    <div class="info-bar">
+      <span>🔧 Выделите текст → ПКМ → Исправить грамматику</span>
+      <span>✏️ Текст можно редактировать</span>
+    </div>
+    
+    <div class="quick-tip">
+      ⚡ <strong>Быстрая замена:</strong> После исправления нажмите "Заменить сразу" — текст автоматически заменится на странице!
+    </div>
+    
+    <div id="content">
+      <div class="loading">Загрузка выделенного текста...</div>
+    </div>
+    
+    <div class="settings-link">
+      <a href="#" id="openSettings">⚙️ Настройки API ключа</a>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
